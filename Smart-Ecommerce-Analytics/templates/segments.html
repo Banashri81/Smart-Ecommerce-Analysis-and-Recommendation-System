@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Segmentation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1e40af;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 35px 40px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ddd;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .description {
+            color: #64748b;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Customer Segmentation</h1>
+    <p>Understand customers based on purchasing behaviour</p>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/recommendations">Recommendations</a>
+    <a href="/segments">Customer Segments</a>
+</nav>
+
+<div class="container">
+
+    <div class="table-box">
+
+        <h2>Customer Segment Analysis</h2>
+
+        <p class="description">
+            Customers are grouped based on Recency, Frequency and Monetary values.
+        </p>
+
+        {{ tables | safe }}
+
+    </div>
+
+</div>
+
+</body>
+</html>

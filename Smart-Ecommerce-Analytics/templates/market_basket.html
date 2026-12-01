@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Market Basket Analysis</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1e40af;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 35px 40px;
+        }
+
+        .table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .table-info {
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .empty {
+            padding: 20px;
+            color: #b91c1c;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Market Basket Analysis</h1>
+    <p>Discover products frequently purchased together</p>
+</header>
+
+<nav>
+    <a href="/">Dashboard</a>
+    <a href="/recommendations">Recommendations</a>
+    <a href="/segments">Customer Segments</a>
+    <a href="/market-basket">Market Basket</a>
+</nav>
+
+<div class="container">
+
+    <div class="table-box">
+
+        <h2>Product Association Rules</h2>
+
+        <p class="table-info">
+            Showing the top 100 product association rules ranked by lift.
+        </p>
+
+        {% if rules %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Products Purchased</th>
+                    <th>Products Recommended</th>
+                    <th>Support</th>
+                    <th>Confidence</th>
+                    <th>Lift</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for rule in rules %}
+
+                <tr>
+                    <td>{{ rule.antecedents }}</td>
+                    <td>{{ rule.consequents }}</td>
+                    <td>{{ "%.4f"|format(rule.support|float) }}</td>
+                    <td>{{ "%.4f"|format(rule.confidence|float) }}</td>
+                    <td>{{ "%.4f"|format(rule.lift|float) }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            No association rules are available.
+            Check your association_rules.csv file.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
